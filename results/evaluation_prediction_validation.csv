@@ -1,0 +1,15 @@
+Model,Partition,Observations,Unique_Employees,Missing_Employee_IDs,Missing_Predictions,Non_Finite_Predictions,Expected_Observations,Passed
+Experimental Baseline,Testing,200,200,0,0,0,200,TRUE
+Experimental Baseline,Training,800,800,0,0,0,800,TRUE
+Experimental Optimized,Testing,200,200,0,0,0,200,TRUE
+Experimental Optimized,Training,800,800,0,0,0,800,TRUE
+Mean Salary Benchmark,Testing,200,200,0,0,0,200,TRUE
+Mean Salary Benchmark,Training,800,800,0,0,0,800,TRUE
+Ordinary Least Squares,Testing,200,200,0,0,0,200,TRUE
+Ordinary Least Squares,Training,800,800,0,0,0,800,TRUE
+Original Baseline,Testing,200,200,0,0,0,200,TRUE
+Original Baseline,Training,800,800,0,0,0,800,TRUE
+Theoretical Baseline,Testing,200,200,0,0,0,200,TRUE
+Theoretical Baseline,Training,800,800,0,0,0,800,TRUE
+Theoretical Optimized,Testing,200,200,0,0,0,200,TRUE
+Theoretical Optimized,Training,800,800,0,0,0,800,TRUE

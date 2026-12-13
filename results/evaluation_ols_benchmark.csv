@@ -1,0 +1,2 @@
+Model,Observations,Parameters,Matrix_Rank,Training_MSE,Training_RMSE
+Ordinary Least Squares,800,14,14,200958299.6441023,14175.976144311979

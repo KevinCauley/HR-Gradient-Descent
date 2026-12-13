@@ -1,0 +1,2 @@
+Observations,Mean_Residual,Median_Residual,Residual_SD,Minimum_Residual,Maximum_Residual,Q1_Residual,Q3_Residual,Residual_IQR,Underprediction_Pct,Overprediction_Pct,Exact_Prediction_Pct,Within_5000_Pct,Within_10000_Pct,Within_20000_Pct
+200,1261.1657827308773,-229.0951244639582,14652.453116577952,-32276.86681086381,50642.61167156682,-8961.54588086444,11180.932971693092,20142.47885255753,49.5,50.5,0,25,49,87

@@ -1,0 +1,5 @@
+Hypothesis,Objective,Criterion,Observed_Result,Supported,Conclusion
+H1,Numerical coefficient agreement,Relative coefficient error <= 0.01%,0.002760%,TRUE,Descriptively Supported
+H2,Held-out predictive equivalence,Absolute testing RMSE difference <= 0.1%,0.000474%,TRUE,Descriptively Supported
+H3,Optimization effectiveness,Absolute testing RMSE difference <= 1%; iteration reduction >= 90%,0.1918% RMSE difference; 99.46% fewer iterations,TRUE,Descriptively Supported
+H4,Preliminary generalizability,Absolute RMSE gap <= 10%,3.44%,TRUE,Descriptively Supported

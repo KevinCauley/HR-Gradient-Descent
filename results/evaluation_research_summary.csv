@@ -1,0 +1,16 @@
+Finding,Result
+Optimized training RMSE,"$14,181.62"
+Optimized testing RMSE,"$14,670.09"
+Optimized testing MAE,"$11,647.25"
+Optimized testing R-squared,0.8541
+Optimized testing MAPE,12.12%
+OLS testing RMSE,"$14,642.01"
+Optimized RMSE difference from OLS,$28.08
+Optimized relative RMSE difference,0.1918%
+Mean benchmark testing RMSE,"$38,410.99"
+Improvement over mean benchmark,61.81%
+Training/testing RMSE gap,$488.46
+Training/testing relative RMSE gap,3.44%
+Mean testing residual,"$1,261.17"
+Optimization iteration reduction,99.46%
+Hypotheses descriptively supported,4 of 4

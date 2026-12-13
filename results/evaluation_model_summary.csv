@@ -1,0 +1,8 @@
+Model,Parameters,Coefficients_Valid
+Mean Salary Benchmark,14,TRUE
+Ordinary Least Squares,14,TRUE
+Original Baseline,14,TRUE
+Experimental Baseline,14,TRUE
+Experimental Optimized,14,TRUE
+Theoretical Baseline,14,TRUE
+Theoretical Optimized,14,TRUE

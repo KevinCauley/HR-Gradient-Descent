@@ -1,0 +1,16 @@
+Validation,Passed
+Expected model count,TRUE
+Expected prediction count,TRUE
+Prediction completeness,TRUE
+Expected metric count,TRUE
+Finite evaluation metrics,TRUE
+Nonnegative error metrics,TRUE
+RMSE and MSE consistency,TRUE
+OLS benchmark reproduced,TRUE
+OLS training objective optimality,TRUE
+Optimized training MSE reproduced,TRUE
+Original-scale coefficient consistency,TRUE
+Residual accounting,TRUE
+Occupational observation accounting,TRUE
+Tenure observation accounting,TRUE
+Complete hypothesis evaluation,TRUE

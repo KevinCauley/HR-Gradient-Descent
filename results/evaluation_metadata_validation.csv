@@ -1,0 +1,10 @@
+Validation,Passed
+Required metadata available,TRUE
+Training metadata dimensions,TRUE
+Testing metadata dimensions,TRUE
+Training metadata alignment,TRUE
+Testing metadata alignment,TRUE
+Unique training employee identifiers,TRUE
+Unique testing employee identifiers,TRUE
+Independent employee partitions,TRUE
+Complete employee coverage,TRUE

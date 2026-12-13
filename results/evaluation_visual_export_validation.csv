@@ -1,0 +1,15 @@
+File,Type,Exists,File_Size_KB,Export_Valid
+figures/evaluation_coefficient_agreement.png,Figure,TRUE,162.236328125,TRUE
+figures/evaluation_testing_performance.png,Figure,TRUE,152.138671875,TRUE
+figures/evaluation_generalization.png,Figure,TRUE,126.7783203125,TRUE
+figures/evaluation_actual_vs_predicted.png,Figure,TRUE,287.3896484375,TRUE
+figures/evaluation_residuals_vs_fitted.png,Figure,TRUE,320.5859375,TRUE
+figures/evaluation_residual_distribution.png,Figure,TRUE,140.158203125,TRUE
+figures/evaluation_residual_qq.png,Figure,TRUE,238.1572265625,TRUE
+figures/evaluation_occupation_residuals.png,Figure,TRUE,214.3720703125,TRUE
+results/evaluation_predictive_scorecard.html,HTML Table,TRUE,15.6875,TRUE
+results/evaluation_coefficient_agreement.html,HTML Table,TRUE,12.8134765625,TRUE
+results/evaluation_generalization_scorecard.html,HTML Table,TRUE,14.34765625,TRUE
+results/evaluation_original_coefficients.html,HTML Table,TRUE,15.326171875,TRUE
+results/evaluation_occupation_residuals.html,HTML Table,TRUE,17.4384765625,TRUE
+results/evaluation_hypothesis_scorecard.html,HTML Table,TRUE,12.701171875,TRUE

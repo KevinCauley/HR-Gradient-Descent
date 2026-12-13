@@ -1,0 +1,43 @@
+Model,Feature,Coefficient
+Ordinary Least Squares,(Intercept),139005.83516358203
+Ordinary Least Squares,Tenure_Years,6839.9195262035955
+Ordinary Least Squares,OccupationComputer Network Architect,-36889.713602924945
+Ordinary Least Squares,OccupationComputer Programmer,-67070.27013952433
+Ordinary Least Squares,OccupationComputer Support Specialist,-99107.69465018105
+Ordinary Least Squares,OccupationComputer Systems Analyst,-58977.06481421203
+Ordinary Least Squares,OccupationInformation Security Analyst,-48668.373051230155
+Ordinary Least Squares,OccupationQA Analyst,-65858.89816611893
+Ordinary Least Squares,OccupationSoftware Developer,-53330.93085501514
+Ordinary Least Squares,OccupationSysAdmin,-70293.57447009983
+Ordinary Least Squares,OccupationWeb Designer,-81786.60024852424
+Ordinary Least Squares,OccupationWeb Developer,-84387.18360536943
+Ordinary Least Squares,Work_ArrangementOn-site,-552.043790681847
+Ordinary Least Squares,Work_ArrangementRemote,-2673.1408171551907
+Original Baseline,(Intercept),139002.68296380437
+Original Baseline,Tenure_Years,6839.914423711947
+Original Baseline,OccupationComputer Network Architect,-36886.117643666395
+Original Baseline,OccupationComputer Programmer,-67066.65737826058
+Original Baseline,OccupationComputer Support Specialist,-99104.11526692643
+Original Baseline,OccupationComputer Systems Analyst,-58973.43734385124
+Original Baseline,OccupationInformation Security Analyst,-48664.82208322036
+Original Baseline,OccupationQA Analyst,-65855.28941490538
+Original Baseline,OccupationSoftware Developer,-53327.342417627275
+Original Baseline,OccupationSysAdmin,-70289.97034503627
+Original Baseline,OccupationWeb Designer,-81783.0200113297
+Original Baseline,OccupationWeb Developer,-84383.57874110574
+Original Baseline,Work_ArrangementOn-site,-552.278340651832
+Original Baseline,Work_ArrangementRemote,-2673.328831346072
+Theoretical Optimized,(Intercept),137775.90690919838
+Theoretical Optimized,Tenure_Years,6838.514145236365
+Theoretical Optimized,OccupationComputer Network Architect,-35512.54075446686
+Theoretical Optimized,OccupationComputer Programmer,-65668.23618609564
+Theoretical Optimized,OccupationComputer Support Specialist,-97718.98912734412
+Theoretical Optimized,OccupationComputer Systems Analyst,-57566.378065066
+Theoretical Optimized,OccupationInformation Security Analyst,-47260.07244454007
+Theoretical Optimized,OccupationQA Analyst,-64452.24875850951
+Theoretical Optimized,OccupationSoftware Developer,-51927.914368451486
+Theoretical Optimized,OccupationSysAdmin,-68888.11259014066
+Theoretical Optimized,OccupationWeb Designer,-80398.6236316605
+Theoretical Optimized,OccupationWeb Developer,-82980.74440363952
+Theoretical Optimized,Work_ArrangementOn-site,-689.414768372463
+Theoretical Optimized,Work_ArrangementRemote,-2708.3448222533502

@@ -1,0 +1,16 @@
+Validation,Passed
+Training observation count,TRUE
+Testing observation count,TRUE
+Training target alignment,TRUE
+Testing target alignment,TRUE
+Consistent feature encoding,TRUE
+Full-rank training matrix,TRUE
+Finite training predictors,TRUE
+Finite testing predictors,TRUE
+Finite target variables,TRUE
+Independent employee partitions,TRUE
+Training target ordering,TRUE
+Testing target ordering,TRUE
+Expected model configurations,TRUE
+Training scaling parameters valid,TRUE
+Testing scaling reproduced,TRUE

@@ -1,0 +1,6 @@
+Parameter,Value
+Relative coefficient tolerance,1e-4
+Fully converged predictive tolerance (%),0.1
+Optimized predictive tolerance (%),1
+Generalization tolerance (%),10
+Minimum iteration reduction (%),90

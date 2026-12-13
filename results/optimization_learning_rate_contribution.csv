@@ -1,2 +1,2 @@
 Experimental_Learning_Rate,Theoretical_Learning_Rate,Experimental_Iterations,Theoretical_Iterations,Iterations_Saved,Iteration_Reduction_Pct,Experimental_Runtime_MS,Theoretical_Runtime_MS,Runtime_Saved_MS,Runtime_Reduction_Pct,Speedup_Factor,MSE_Difference,RMSE_Difference
-0.5,0.6796918219516409,37,27,10,27.027027027027028,2.07985,1.5461,0.53375,25.662908382816063,1.345223465493823,-13686.002450615168,-0.4825177290931606
+0.5,0.6796918219516409,37,27,10,27.027027027027028,2.20865,1.66785,0.5408,24.48554546895162,1.3242497826543154,-13686.002450615168,-0.4825177290931606
