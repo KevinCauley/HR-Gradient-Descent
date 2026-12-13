@@ -139,106 +139,115 @@ ggsave(
   dpi = 300
 )
 
-# 9. Results and Interpretation -------------------------------
+# 9. Analysis and Discussion of Results -----------------------
 #
-# Optimization Configuration:
-#   Algorithm: Batch Gradient Descent
-#   Learning Rate: 0.01
-#   Iterations: 5,000
-#   Training Observations: 800
-#   Estimated Parameters: 14
-#   Cost Function: Mean Squared Error (MSE)
+# Batch gradient descent was implemented from scratch in R
+# as a method for optimizing a multiple linear regression
+# model to predict employee compensation.
 #
-# Observed Results:
-#   Initial MSE: 10,900,008,418
-#   Final MSE: 200,958,301
-#   Cost Reduction: 98.16%
-#   Training RMSE: $14,175.98
+# The initial model utilized a learning rate of 0.01 and
+# 5,000 iterations to estimate 14 regression coefficients
+# across 800 training observations.
 #
-# Convergence Analysis:
-# The cost function exhibited a substantial initial decline,
+# Mean Squared Error (MSE) was employed as the cost function,
+# with all regression coefficients initially assigned a
+# value of zero.
+#
+# Following optimization, MSE decreased from 10,900,008,418
+# to 200,958,301, representing a reduction of 98.16%.
+# The resulting training RMSE was $14,175.98.
+#
+# The convergence plot revealed a substantial reduction
+# in the cost function during the initial iterations,
 # followed by gradual improvement and apparent stabilization.
 #
-# Three approximate optimization phases were observed:
+# The majority of the cost reduction occurred within the
+# first 200 iterations, with further improvements observed
+# through approximately 1,000 iterations.
 #
-#   Iterations 0-200:
-#     Rapid reduction in the cost function.
-#
-#   Iterations 200-1,000:
-#     Gradual improvement in parameter estimates.
-#
-#   Iterations 1,000-5,000:
-#     Apparent stabilization of the cost function.
-#
-# These findings suggest that a learning rate of 0.01 provides
-# stable optimization for the standardized design matrix.
-# However, visual stabilization alone does not establish
-# convergence to the global minimum.
+# These findings suggest that a learning rate of 0.01
+# provides a stable optimization process for the
+# standardized design matrix. However, additional
+# experimentation is necessary to determine whether
+# comparable results can be achieved with fewer iterations.
 
 
 # 10. Coefficient Interpretation ------------------------------
 #
-# Intercept:
-# The estimated intercept of $97,248.37 corresponds to the
-# mean training salary because all predictor columns were
-# centered during standardization.
+# The estimated intercept ($97,248.37) corresponds to
+# the mean salary of the training dataset, as all
+# independent variable columns were centered during
+# standardization.
 #
-# Tenure:
-# A one-standard-deviation increase in employee tenure is
-# associated with an estimated $23,653.64 increase in salary,
-# holding all other predictors constant.
+# Employee tenure demonstrated a positive coefficient
+# of $23,653.64, suggesting that a one-standard-deviation
+# increase in tenure is associated with an estimated
+# increase of $23,653.64 in salary when controlling for
+# occupation and work arrangement.
 #
-# Occupation:
 # All occupational coefficients were negative under the
-# reference coding of CIS Manager. This is consistent with
-# the occupational salary differences observed during EDA.
+# reference coding of CIS Manager, consistent with the
+# compensation differences observed during EDA.
 #
-# Work Arrangement:
-# On-site and remote work arrangements exhibited relatively
-# small standardized coefficients. Their incremental
-# predictive contribution requires further investigation.
+# Computer Support Specialists demonstrated the largest
+# negative standardized occupational coefficient
+# (-$31,636.17).
 #
-# Because categorical dummy variables were standardized,
-# their coefficients must be transformed back to their
-# original scale before interpreting category-level salary
-# differences in dollars.
+# Comparatively, on-site (-$224.59) and remote (-$1,207.53)
+# work arrangements demonstrated relatively small
+# standardized coefficients.
+#
+# These findings suggest that tenure and occupation may
+# provide greater predictive value than work arrangement.
+# However, the incremental contribution of each variable
+# will be assessed through subsequent model comparisons.
+#
+# Because the dummy variables were standardized, their
+# coefficients do not directly represent salary differences
+# between occupational or work arrangement categories.
+# Further interpretation will require transforming the
+# coefficients back to their original scale.
 
 
-# 11. Methodological Limitations ------------------------------
+# 11. Limitations ----------------------------------------------
 #
-# 1. The initial coefficients were initialized to zero.
-#    Consequently, the 98.16% cost reduction measures
-#    improvement relative to zero-valued predictions,
-#    rather than improvement over a mean-salary benchmark.
+# While the initial model demonstrated a substantial
+# reduction in MSE, the reported improvement was calculated
+# relative to coefficients initialized at zero rather than
+# a conventional mean-salary prediction benchmark.
 #
-# 2. Training RMSE does not establish generalization
-#    performance on unseen observations.
+# As such, the 98.16% reduction should be interpreted as
+# an improvement in optimization rather than as a measure
+# of predictive accuracy.
 #
-# 3. Visual convergence does not confirm that gradient
-#    descent reached the ordinary least squares minimum.
+# Additionally, the training RMSE of $14,175.98 does not
+# establish the model's ability to generalize to unseen
+# observations.
 #
-# 4. The learning rate and iteration count were selected
-#    as initial experimental parameters rather than
-#    empirically optimized hyperparameters.
+# Although the convergence plot suggests that the cost
+# function stabilized, visual inspection alone does not
+# confirm that the algorithm reached the global minimum.
 #
-# 5. The dataset is synthetic. Estimated relationships
-#    should not be generalized to real-world employees
-#    without independent validation.
+# The synthetic nature of the dataset also limits the
+# extent to which estimated relationships can be
+# generalized to actual employee compensation practices.
 
 
 # 12. Subsequent Research Direction ----------------------------
 #
-# The next experimental phase will investigate:
+# To further evaluate the effectiveness of batch gradient
+# descent, subsequent experiments will assess the impact
+# of varying learning rates and feature standardization
+# on the optimization process.
 #
-#   1. Learning rate sensitivity.
-#   2. Scaled versus unscaled feature representations.
-#   3. Optimization efficiency.
-#   4. Numerical stability and divergence.
-#   5. Convergence relative to ordinary least squares.
+# Ordinary least squares will serve as a mathematical
+# benchmark for determining how closely gradient descent
+# approaches the minimum achievable cost.
 #
-# These experiments will establish whether alternative
-# optimization configurations can achieve comparable
-# or improved convergence with fewer iterations.
+# These experiments will provide insight into the
+# relationship between learning rate selection, convergence
+# efficiency, numerical stability, and computational
+# performance.
 
 # 13. Export Model Results -------------------------------------
 

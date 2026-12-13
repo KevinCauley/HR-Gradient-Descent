@@ -361,11 +361,31 @@ print(
   width = Inf
 )
 
-# 13. Visualize Learning Rate Performance --------------------
+# 13. Visualize Experimental Results -------------------------
 #
-# A logarithmic transformation was applied to the vertical
-# axis to facilitate comparisons across configurations
-# exhibiting substantial differences in MSE.
+# Three visualizations were developed to assess convergence
+# behavior, optimization efficiency, and the experimental
+# outcomes associated with each learning rate configuration.
+
+
+# 13A. Learning Rate Comparison ------------------------------
+#
+# A logarithmic scale was applied to the vertical axis to
+# facilitate comparisons across configurations exhibiting
+# substantial differences in MSE.
+#
+# Separate panels were employed to assess differences in
+# convergence behavior between the standardized and
+# unstandardized feature representations.
+
+learning_rate_colors <- c(
+  "1e-04" = "#94A3B8",
+  "0.001" = "#D4A373",
+  "0.01"  = "#217D87",
+  "0.1"   = "#457B9D",
+  "0.5"   = "#17324F",
+  "1"     = "#C75454"
+)
 
 learning_rate_plot <- ggplot(
   experiment_history,
@@ -375,18 +395,35 @@ learning_rate_plot <- ggplot(
     color = Learning_Rate
   )
 ) +
-  geom_line(linewidth = 0.9) +
+  geom_line(linewidth = 1) +
   geom_hline(
     yintercept = ols_mse,
     linetype = "dashed",
     color = "#17324F"
   ) +
   facet_wrap(~ Scaling) +
+  scale_color_manual(
+    values = learning_rate_colors,
+    labels = function(x) {
+      vapply(
+        as.numeric(x),
+        function(rate) {
+          format(rate, scientific = FALSE, trim = TRUE)
+        },
+        character(1)
+      )
+    }
+  ) +
   scale_y_log10(
-    labels = scales::label_scientific()
+    labels = scales::label_number(
+      scale_cut = scales::cut_short_scale()
+    )
+  ) +
+  scale_x_continuous(
+    labels = scales::label_comma()
   ) +
   coord_cartesian(
-    ylim = c(ols_mse * 0.9, 1e12)
+    ylim = c(ols_mse * 0.9, 1.2e10)
   ) +
   labs(
     title = "Learning Rate and Feature Standardization",
@@ -395,20 +432,287 @@ learning_rate_plot <- ggplot(
     y = "Mean Squared Error (Log Scale)",
     color = "Learning Rate",
     caption = paste(
-      "Dashed line represents the OLS minimum.",
-      "Failed configurations omitted."
+      "Dashed line: OLS minimum.",
+      "Divergent configurations omitted."
     )
   ) +
-  theme_minimal() +
+  theme_minimal(base_size = 13) +
   theme(
     legend.position = "bottom",
-    plot.title = element_text(face = "bold")
+    plot.title = element_text(
+      face = "bold",
+      color = "#17324F"
+    ),
+    strip.text = element_text(face = "bold"),
+    panel.grid.minor = element_blank(),
+    plot.caption = element_text(
+      size = 10,
+      color = "#64748B"
+    ),
+    plot.margin = margin(15, 15, 15, 15)
   )
 
 print(learning_rate_plot)
 
 
+# 13B. Early Convergence Behavior ----------------------------
+#
+# A supplementary visualization was developed to assess
+# differences in optimization efficiency during the first
+# 250 iterations.
+#
+# The analysis focuses on the three standardized
+# configurations that satisfied the established convergence
+# criterion.
+#
+# Reference lines were derived directly from the experimental
+# results to identify the iteration at which each configuration
+# satisfied the convergence criterion within the specified
+# visualization window.
+#
+# This approach allows the visualization to remain consistent
+# with the experimental results should the learning rates or
+# convergence tolerance be modified.
+
+early_iteration_limit <- 250
+
+early_history <- experiment_history %>%
+  filter(
+    Scaling == "Scaled",
+    as.numeric(as.character(Learning_Rate)) %in%
+      convergence_ranking$Learning_Rate[
+        convergence_ranking$Scaling == "Scaled"
+      ],
+    Iteration <= early_iteration_limit
+  )
+
+early_convergence_points <- convergence_ranking %>%
+  filter(
+    Scaling == "Scaled",
+    Iterations_to_Tolerance <= early_iteration_limit
+  )
+
+early_convergence_plot <- ggplot(
+  early_history,
+  aes(
+    x = Iteration,
+    y = Cost,
+    color = Learning_Rate
+  )
+) +
+  geom_line(linewidth = 1.1) +
+  geom_hline(
+    yintercept = target_mse,
+    linetype = "dashed",
+    color = "#64748B"
+  ) +
+  geom_vline(
+    data = early_convergence_points,
+    aes(xintercept = Iterations_to_Tolerance),
+    linetype = "dotted",
+    color = "#94A3B8"
+  ) +
+  scale_color_manual(
+    values = learning_rate_colors,
+    labels = function(x) {
+      vapply(
+        as.numeric(x),
+        function(rate) {
+          format(rate, scientific = FALSE, trim = TRUE)
+        },
+        character(1)
+      )
+    }
+  ) +
+  scale_y_log10(
+    labels = scales::label_number(
+      scale_cut = scales::cut_short_scale()
+    )
+  ) +
+  scale_x_continuous(
+    labels = scales::label_comma()
+  ) +
+  labs(
+    title = "Early Convergence Behavior",
+    subtitle = paste(
+      "Standardized Features | First",
+      early_iteration_limit,
+      "Iterations"
+    ),
+    x = "Iteration",
+    y = "Mean Squared Error (Log Scale)",
+    color = "Learning Rate",
+    caption = paste(
+      "Dashed line: convergence tolerance.",
+      "Dotted lines: iterations to tolerance.",
+      sep = "\n"
+    )
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    legend.position = "bottom",
+    plot.title = element_text(
+      face = "bold",
+      color = "#17324F"
+    ),
+    panel.grid.minor = element_blank(),
+    plot.caption = element_text(
+      size = 10,
+      color = "#64748B"
+    ),
+    plot.margin = margin(15, 15, 15, 15)
+  )
+
+print(early_convergence_plot)
+
+
+# 13C. Experimental Outcomes ---------------------------------
+#
+# A categorical heatmap was developed to provide a visual
+# representation of all experimental configurations,
+# including those associated with numerical divergence.
+#
+# Each configuration was categorized according to whether
+# it satisfied the established convergence criterion,
+# remained above the convergence threshold following the
+# predetermined iteration allocation, or exhibited
+# numerical divergence.
+#
+# For configurations that achieved convergence, the number
+# of iterations required to satisfy the convergence
+# criterion was included to facilitate comparisons of
+# optimization efficiency.
+
+outcome_data <- experiment_summary %>%
+  mutate(
+    Learning_Rate = factor(
+      Learning_Rate,
+      levels = learning_rates,
+      labels = vapply(
+        learning_rates,
+        function(rate) {
+          format(rate, scientific = FALSE, trim = TRUE)
+        },
+        character(1)
+      )
+    ),
+    Scaling = factor(
+      Scaling,
+      levels = c("Unscaled", "Scaled")
+    ),
+    Outcome = case_when(
+      Status == "Converged" ~ "Converged",
+      
+      Status == "Failed" &
+        grepl(
+          "diverged",
+          Error_Message,
+          ignore.case = TRUE
+        ) ~ "Diverged",
+      
+      Status == "Not Converged" ~ "Not Converged",
+      
+      Status == "Unstable" ~ "Unstable",
+      
+      TRUE ~ "Other Failure"
+    ),
+    Outcome = factor(
+      Outcome,
+      levels = c(
+        "Converged",
+        "Not Converged",
+        "Diverged",
+        "Unstable",
+        "Other Failure"
+      )
+    ),
+    Label = case_when(
+      Outcome == "Converged" ~ paste0(
+        scales::comma(Iterations_to_Tolerance),
+        "\nIterations"
+      ),
+      
+      Outcome == "Diverged" ~ "Diverged",
+      
+      Outcome == "Not Converged" ~ "Not\nConverged",
+      
+      Outcome == "Unstable" ~ "Unstable",
+      
+      TRUE ~ "Failed"
+    )
+  )
+
+outcome_plot <- ggplot(
+  outcome_data,
+  aes(
+    x = Learning_Rate,
+    y = Scaling,
+    fill = Outcome
+  )
+) +
+  geom_tile(
+    color = "white",
+    linewidth = 1.5
+  ) +
+  geom_text(
+    aes(label = Label),
+    color = "white",
+    fontface = "bold",
+    size = 3.5
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Converged" = "#217D87",
+      "Not Converged" = "#B58A43",
+      "Diverged" = "#C75454",
+      "Unstable" = "#9A6700",
+      "Other Failure" = "#64748B"
+    )
+  ) +
+  labs(
+    title = "Experimental Outcomes by Learning Rate",
+    subtitle = "Feature Standardization and Numerical Stability",
+    x = "Learning Rate",
+    y = NULL,
+    fill = "Outcome",
+    caption = paste0(
+      "Convergence tolerance: ",
+      scales::percent(
+        convergence_tolerance,
+        accuracy = 0.01
+      ),
+      " above the OLS minimum."
+    )
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    legend.position = "bottom",
+    panel.grid = element_blank(),
+    plot.title = element_text(
+      face = "bold",
+      color = "#17324F"
+    ),
+    plot.caption = element_text(
+      size = 10,
+      color = "#64748B"
+    ),
+    plot.margin = margin(15, 15, 15, 15)
+  )
+
+print(outcome_plot)
+
 # 14. Export Experimental Results ----------------------------
+#
+# The theoretical and empirical findings were exported to
+# facilitate reproducibility, subsequent statistical
+# assessment, and documentation of the optimization process.
+#
+# All visualizations were exported using explicitly defined
+# plot objects to ensure consistency between the generated
+# visualizations and their corresponding filenames.
+
+
+# 14A. Export Theoretical Results ----------------------------
 
 write_csv(
   stability_summary,
@@ -419,6 +723,9 @@ write_csv(
   theoretical_results,
   "results/theoretical_learning_rate_results.csv"
 )
+
+
+# 14B. Export Experimental Results ---------------------------
 
 write_csv(
   experiment_summary,
@@ -435,13 +742,68 @@ write_csv(
   "results/convergence_ranking.csv"
 )
 
+
+# 14C. Export Visualizations ---------------------------------
+
 ggsave(
   filename = "figures/learning_rate_comparison.png",
   plot = learning_rate_plot,
   width = 12,
   height = 7,
-  dpi = 300
+  dpi = 300,
+  bg = "white"
 )
+
+ggsave(
+  filename = "figures/early_convergence_behavior.png",
+  plot = early_convergence_plot,
+  width = 12,
+  height = 7,
+  dpi = 300,
+  bg = "white"
+)
+
+ggsave(
+  filename = "figures/experimental_outcomes.png",
+  plot = outcome_plot,
+  width = 12,
+  height = 5,
+  dpi = 300,
+  bg = "white"
+)
+
+
+# 14D. Verify Exported Files ---------------------------------
+#
+# The presence of the exported files was verified to ensure
+# that the experimental results and corresponding
+# visualizations were successfully generated.
+
+expected_files <- c(
+  "results/theoretical_stability_summary.csv",
+  "results/theoretical_learning_rate_results.csv",
+  "results/learning_rate_experiment.csv",
+  "results/learning_rate_convergence_history.csv",
+  "results/convergence_ranking.csv",
+  "figures/learning_rate_comparison.png",
+  "figures/early_convergence_behavior.png",
+  "figures/experimental_outcomes.png"
+)
+
+export_verification <- tibble(
+  File = expected_files,
+  Exists = file.exists(expected_files)
+)
+
+print(
+  export_verification,
+  n = Inf,
+  width = Inf
+)
+
+stopifnot(all(export_verification$Exists))
+
+cat("\nAll experimental results and figures exported.\n")
 
 # 15. Analysis and Discussion of Experimental Results --------
 #
