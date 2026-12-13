@@ -1,0 +1,15 @@
+Parameter,Coefficient
+(Intercept),97248.36999999968
+Tenure_Years,23653.63863471639
+OccupationComputer Network Architect,-11314.639416386115
+OccupationComputer Programmer,-17122.562480791818
+OccupationComputer Support Specialist,-31636.1661804779
+OccupationComputer Systems Analyst,-15056.30972380129
+OccupationInformation Security Analyst,-14689.388309621507
+OccupationQA Analyst,-18858.37282665745
+OccupationSoftware Developer,-14267.75304011918
+OccupationSysAdmin,-21100.182841494
+OccupationWeb Designer,-24135.665143559516
+OccupationWeb Developer,-23547.757449278495
+Work_ArrangementOn-site,-224.59481129705182
+Work_ArrangementRemote,-1207.534192149711

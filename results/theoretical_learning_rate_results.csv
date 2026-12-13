@@ -1,0 +1,13 @@
+Scaling,Learning_Rate,Max_Stable_Learning_Rate,Expected_Behavior
+Scaled,1e-4,0.7283330681747329,Stable
+Scaled,0.001,0.7283330681747329,Stable
+Scaled,0.01,0.7283330681747329,Stable
+Scaled,0.1,0.7283330681747329,Stable
+Scaled,0.5,0.7283330681747329,Stable
+Scaled,1,0.7283330681747329,Outside Stability Range
+Unscaled,1e-4,0.0470365781160746,Stable
+Unscaled,0.001,0.0470365781160746,Stable
+Unscaled,0.01,0.0470365781160746,Stable
+Unscaled,0.1,0.0470365781160746,Outside Stability Range
+Unscaled,0.5,0.0470365781160746,Outside Stability Range
+Unscaled,1,0.0470365781160746,Outside Stability Range

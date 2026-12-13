@@ -1,0 +1,2 @@
+Algorithm,Learning_Rate,Iterations,Training_Observations,Parameters,Initial_MSE,Final_MSE,Cost_Reduction_Pct,Training_RMSE
+Batch Gradient Descent,0.01,5000,800,14,10900008417.5975,200958300.6939554,98.15634728896615,14175.976181341282
