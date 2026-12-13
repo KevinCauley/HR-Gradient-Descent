@@ -1,0 +1,3 @@
+Configuration,Learning_Rate,Tolerance_Satisfied,First_Tolerance_Occurrence,Iterations_Below_Maximum,Correct_Stopping_Reason,History_Length_Valid,Previous_MSE,Final_MSE,Target_MSE
+Experimental Optimized,0.5,TRUE,TRUE,TRUE,TRUE,TRUE,201172080.88575432,201132133.89332196,201159257.94374624
+Theoretical Optimized,0.6796918219516409,TRUE,TRUE,TRUE,TRUE,TRUE,201171630.6155695,201118447.89087135,201159257.94374624

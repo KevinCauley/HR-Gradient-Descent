@@ -1,0 +1,6 @@
+Configuration,Learning_Rate,Early_Stopping,Maximum_Iterations
+Original Baseline,0.01,FALSE,5000
+Experimental Baseline,0.5,FALSE,5000
+Experimental Optimized,0.5,TRUE,5000
+Theoretical Baseline,0.6796918219516409,FALSE,5000
+Theoretical Optimized,0.6796918219516409,TRUE,5000

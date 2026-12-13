@@ -1,0 +1,3 @@
+Learning_Rate,Baseline_Configuration,Optimized_Configuration,Baseline_Iterations,Optimized_Iterations,Iterations_Saved,Iteration_Reduction_Pct,Baseline_Runtime_MS,Optimized_Runtime_MS,Runtime_Saved_MS,Runtime_Reduction_Pct,Speedup_Factor,RMSE_Increase,Optimized_OLS_Gap_Pct,Tolerance_Satisfied
+0.5,Experimental Baseline,Experimental Optimized,5000,37,4963,99.26,334.84505,2.38225,332.4628,99.28855152554891,140.55831671738903,6.129971964332071,0.08650264732915539,TRUE
+0.6796918219516409,Theoretical Baseline,Theoretical Optimized,5000,27,4973,99.46000000000001,326.7521,1.7931,324.959,99.45123535548815,182.22748312977524,5.64745423524073,0.07969227797648215,TRUE

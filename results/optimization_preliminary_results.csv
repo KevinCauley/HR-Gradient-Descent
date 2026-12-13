@@ -1,0 +1,3 @@
+Configuration,Learning_Rate,Iterations_Completed,Iterations_Saved,Iteration_Reduction_Pct,Final_MSE,RMSE,OLS_Gap_Pct,RMSE_Difference,Stopping_Reason
+Experimental Optimized,0.5,37,4963,99.26,201132133.89332196,14182.10611627631,0.08650264732915539,6.129971964337528,Convergence Tolerance
+Theoretical Optimized,0.6796918219516409,27,4973,99.46000000000001,201118447.89087135,14181.623598547218,0.07969227797648215,5.647454235244368,Convergence Tolerance

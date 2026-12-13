@@ -1,0 +1,11 @@
+Parameter,Value
+Original Learning Rate,0.01
+Best Experimental Learning Rate,0.5
+Theoretically Optimal Learning Rate,0.6796918219516409
+Maximum Stable Learning Rate,0.7283330681747329
+Maximum Iterations,5000
+Convergence Tolerance (%),0.1
+OLS Minimum MSE,200958299.64410216
+OLS Minimum RMSE,14175.976144311973
+Target MSE,201159257.94374624
+Target RMSE,14183.062361272556

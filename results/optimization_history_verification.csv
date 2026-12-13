@@ -1,0 +1,6 @@
+Configuration,Recorded_Observations,Initial_Iteration,Final_Iteration,Initial_MSE,Final_MSE,Iterations_Completed,History_Valid
+Experimental Baseline,5001,0,5000,10900008417.5975,200958299.64410233,5000,TRUE
+Experimental Optimized,38,0,37,10900008417.5975,201132133.89332196,37,TRUE
+Original Baseline,5001,0,5000,10900008417.5975,200958300.6939554,5000,TRUE
+Theoretical Baseline,5001,0,5000,10900008417.5975,200958299.64410228,5000,TRUE
+Theoretical Optimized,28,0,27,10900008417.5975,201118447.89087135,27,TRUE

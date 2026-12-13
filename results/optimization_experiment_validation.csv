@@ -1,0 +1,6 @@
+Configuration,Tolerance_Satisfied,Expected_Iteration_Behavior,Expected_Stopping_Reason,Iteration_Accounting_Valid,Tolerance_Iteration_Valid,Validation_Passed
+Original Baseline,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE
+Experimental Baseline,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE
+Experimental Optimized,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE
+Theoretical Baseline,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE
+Theoretical Optimized,TRUE,TRUE,TRUE,TRUE,TRUE,TRUE

@@ -1,0 +1,2 @@
+Configuration,Learning_Rate,Iterations_to_Tolerance,Iterations_Completed,Iterations_Saved,Iteration_Reduction_Pct,Median_Runtime_MS,Runtime_Reduction_Pct,Speedup_Factor,Final_MSE,RMSE,OLS_Gap_Pct,RMSE_Difference
+Theoretical Optimized,0.6796918219516409,27,27,4973,99.46000000000001,1.7931,99.44426124029758,179.94066142434892,201118447.89087135,14181.623598547218,0.07969227797648215,5.647454235244368

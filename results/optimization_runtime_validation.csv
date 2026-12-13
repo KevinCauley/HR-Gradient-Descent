@@ -1,0 +1,6 @@
+Configuration,Observations,Expected_Observations,Repetition_Count_Valid,Unique_Repetitions_Valid,Missing_Values,Non_Finite_Values,Non_Positive_Values,Validation_Passed
+Experimental Baseline,30,30,TRUE,TRUE,0,0,0,TRUE
+Experimental Optimized,30,30,TRUE,TRUE,0,0,0,TRUE
+Original Baseline,30,30,TRUE,TRUE,0,0,0,TRUE
+Theoretical Baseline,30,30,TRUE,TRUE,0,0,0,TRUE
+Theoretical Optimized,30,30,TRUE,TRUE,0,0,0,TRUE

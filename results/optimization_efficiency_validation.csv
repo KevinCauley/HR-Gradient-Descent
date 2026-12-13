@@ -1,0 +1,10 @@
+Validation,Passed
+Configuration Count,TRUE
+Unique Configurations,TRUE
+Complete Runtime Measurements,TRUE
+Positive Runtime Measurements,TRUE
+Convergence Tolerance Satisfied,TRUE
+Iteration Accounting,TRUE
+Baseline Runtime Speedup,TRUE
+Preferred Configuration Identified,TRUE
+Preferred Configuration Within Tolerance,TRUE
