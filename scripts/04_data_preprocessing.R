@@ -7,12 +7,11 @@
 
 # 1. Load Libraries -------------------------------------------
 
-library(readxl)
-library(tidyverse)
+source("scripts/01_data_import.R")
 
 # 2. Import Data ----------------------------------------------
 
-hr_data <- read_excel("data/HR_Data.xlsx")
+
 
 # 3. Select Modeling Variables --------------------------------
 
@@ -131,3 +130,12 @@ length(intersect(train_index, test_index))
 # same synthetic data generation process, testing performance
 # will assess generalization within the synthetic environment
 # rather than generalization to real-world workforce data.
+# Validate partition integrity and category coverage before encoding.
+stopifnot(length(intersect(train_index, test_index)) == 0,
+          length(union(train_index, test_index)) == nrow(model_data),
+          all(table(train_data$Occupation) > 0), all(table(test_data$Occupation) > 0),
+          all(table(train_data$Work_Arrangement) > 0), all(table(test_data$Work_Arrangement) > 0))
+partition_summary <- bind_rows(Training = train_data, Testing = test_data, .id = "Partition") %>% group_by(Partition) %>% summarise(Records = n(), Mean_Salary = mean(Average_Salary), Median_Salary = median(Average_Salary), SD = sd(Average_Salary), .groups = "drop")
+project_table(partition_summary, "partition_summary", "Training and Testing Partitions")
+write_csv(partition_summary, "results/partition_summary.csv")
+# Earlier full-data EDA informed predictor choice; this test set is not a pristine external holdout.

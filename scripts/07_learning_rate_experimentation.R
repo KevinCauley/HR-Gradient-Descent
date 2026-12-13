@@ -1008,3 +1008,6 @@ cat("\nAll experimental results and figures exported.\n")
 # The final phase of model development will assess
 # predictive performance using the previously established
 # testing dataset.
+
+project_table(experiment_summary, "learning_rate_scorecard", "Learning Rate Experiment", "Failed configurations have no final numerical solution")
+project_animation(experiment_history %>% filter(Scaling == "Scaled", Iteration <= 250) %>% mutate(Series = as.character(Learning_Rate)), "learning_rate_convergence.gif", "Learning Rate and Convergence", "Finite completed scaled runs; failed runs excluded")

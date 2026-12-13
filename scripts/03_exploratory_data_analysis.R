@@ -8,14 +8,13 @@
 
 # 1. Load Libraries -------------------------------------------
 
-library(readxl)
-library(tidyverse)
+source("scripts/01_data_import.R")
 library(scales)
 
 
 # 2. Import Data ----------------------------------------------
 
-hr_data <- read_excel("data/HR_Data.xlsx")
+
 
 
 # 3. Establish Visualization Theme ----------------------------
@@ -425,3 +424,7 @@ cat("\nAll exploratory visualizations exported.\n")
 # optimization techniques rather than establishing
 # generalizable conclusions regarding employee compensation.
 
+
+ salary_summary <- hr_data %>% summarise(Records = n(), Mean = mean(Average_Salary), Median = median(Average_Salary), SD = sd(Average_Salary), Minimum = min(Average_Salary), Maximum = max(Average_Salary))
+project_table(salary_summary, "eda_salary_summary", "Employee Compensation Summary")
+write_csv(salary_summary, "results/eda_salary_summary.csv")

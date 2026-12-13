@@ -7,10 +7,9 @@
 
 # 1. Load Data -----------------------------------------------------
 
-library(readxl)
-library(tidyverse)
+source("scripts/01_data_import.R")
 
-hr_data <- read_excel("data/HR_Data.xlsx")
+
 
 # 2. Categorical Variable Levels -----------------------------------
 
@@ -123,3 +122,11 @@ hr_data %>%
 # may therefore reflect relationships intentionally embedded
 # within the synthetic dataset rather than independently
 # discovered compensation patterns.
+
+# Quantify structural redundancy rather than relying on visual inspection.
+occupation_mapping <- hr_data %>% group_by(Occupation) %>% summarise(Departments = n_distinct(Department), .groups = "drop")
+project_table(occupation_mapping, "occupation_mapping", "Occupation-to-Department Mapping")
+correlation_summary <- hr_data %>% select(Average_Salary, Tenure_Years, Distance_From_Home) %>% cor() %>% as.data.frame() %>% tibble::rownames_to_column("Variable") %>% as_tibble()
+project_table(correlation_summary, "feature_correlations", "Pearson Correlations")
+write_csv(correlation_summary, "results/feature_correlations.csv")
+# Full-data exploration informed the fixed model specification; the holdout is not fully blind.

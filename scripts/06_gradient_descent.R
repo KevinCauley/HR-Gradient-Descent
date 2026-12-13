@@ -125,7 +125,7 @@ convergence_plot <- ggplot(
     x = "Iteration",
     y = "Mean Squared Error"
   ) +
-  theme_minimal()
+  project_theme
 
 print(convergence_plot)
 
@@ -282,3 +282,7 @@ write_csv(
   convergence_data,
   "results/initial_convergence_history.csv"
 )
+
+stopifnot(isTRUE(all.equal(final_cost, compute_cost(X_train_scaled, y_train, gd_model$coefficients))))
+project_table(model_summary, "initial_model_scorecard", "Batch Gradient Descent Baseline")
+project_animation(convergence_data %>% filter(Iteration <= 1000) %>% mutate(Series = "Baseline: 0.01"), "gradient_descent_learning.gif", "How Gradient Descent Learns", "First 1,000 iterations")

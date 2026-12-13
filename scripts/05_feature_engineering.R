@@ -190,3 +190,11 @@ ncol(X_train_scaled)
 # numerical stability, learning rate sensitivity, and
 # optimization efficiency.
 
+
+stopifnot(qr(X_train_scaled)$rank == ncol(X_train_scaled),
+          all(abs(colMeans(X_train_scaled[, -1, drop = FALSE])) < 1e-8),
+          all(abs(apply(X_train_scaled[, -1, drop = FALSE], 2, sd) - 1) < 1e-8))
+scaling_summary <- tibble(Feature = names(train_means), Original_Mean = unname(train_means), Original_SD = unname(train_sds), Scaled_Mean = unname(colMeans(X_train_scaled[, -1, drop = FALSE])), Scaled_SD = unname(apply(X_train_scaled[, -1, drop = FALSE], 2, sd)))
+project_table(scaling_summary, "feature_scaling_summary", "Training Feature Standardization")
+write_csv(scaling_summary, "results/feature_scaling_summary.csv")
+project_plot(ggplot(scaling_summary, aes(Original_SD, reorder(Feature, Original_SD))) + geom_point(colour = "#217D87", size = 3) + scale_x_log10() + labs(title = "Feature Scale Before Standardization", subtitle = "All non-intercept columns have unit training SD after scaling", x = "Original standard deviation (log scale)", y = NULL) + project_theme, "feature_scale_comparison.png")

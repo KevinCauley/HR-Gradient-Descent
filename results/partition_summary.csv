@@ -1,0 +1,3 @@
+Partition,Records,Mean_Salary,Median_Salary,SD
+Testing,200,97398.88,89697,38507.08703022558
+Training,800,97248.37,89641,38007.48164199462

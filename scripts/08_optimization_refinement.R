@@ -3016,6 +3016,10 @@ for (figure_name in names(optimization_figures)) {
   )
 }
 
+figure_verification <- tibble(File = file.path("figures", names(optimization_figures))) %>% mutate(Exists = file.exists(File), File_Size_KB = file.info(File)$size / 1024, Export_Valid = Exists & is.finite(File_Size_KB) & File_Size_KB > 0)
+stopifnot(nrow(figure_verification) == 6, all(figure_verification$Export_Valid))
+print(figure_verification, n = Inf)
+
 # 12. Export Experimental Results ----------------------------
 #
 # Experimental results were exported to structured
@@ -4001,3 +4005,5 @@ stopifnot(
 
 
 # End of Script 08 -------------------------------------------
+project_table(optimization_scorecard, "optimization_scorecard", "Optimization Performance", "Training objective and machine-specific runtime")
+project_animation(optimization_history %>% filter(Configuration %in% c("Original Baseline", "Experimental Optimized", "Theoretical Optimized"), Iteration <= 250) %>% mutate(Series = Configuration), "optimization_early_stopping.gif", "Optimization and Early Stopping", "Optimized paths end at their actual stopping iteration")
