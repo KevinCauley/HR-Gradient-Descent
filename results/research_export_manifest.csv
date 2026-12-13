@@ -1,0 +1,21 @@
+Output_Type,Path,Exists,File_Size_Bytes,Valid
+CSV,results/research_source_validation.csv,TRUE,2353,TRUE
+CSV,results/research_objectives.csv,TRUE,497,TRUE
+CSV,results/research_scorecard.csv,TRUE,1143,TRUE
+CSV,results/research_objective_results.csv,TRUE,1877,TRUE
+CSV,results/research_hypothesis_synthesis.csv,TRUE,979,TRUE
+CSV,results/research_hr_implications.csv,TRUE,1270,TRUE
+CSV,results/research_limitations.csv,TRUE,2132,TRUE
+CSV,results/research_future_directions.csv,TRUE,972,TRUE
+CSV,results/research_efficiency_tradeoff.csv,TRUE,462,TRUE
+CSV,results/research_validation.csv,TRUE,620,TRUE
+Figure,figures/research_iteration_reduction.png,TRUE,97441,TRUE
+Figure,figures/research_predictive_performance.png,TRUE,126033,TRUE
+Figure,figures/research_efficiency_tradeoff.png,TRUE,173371,TRUE
+Figure,figures/research_generalizability.png,TRUE,105806,TRUE
+HTML,results/research_scorecard.html,TRUE,15808,TRUE
+HTML,results/research_objective_scorecard.html,TRUE,13751,TRUE
+HTML,results/research_hypothesis_scorecard.html,TRUE,12645,TRUE
+HTML,results/research_hr_implications.html,TRUE,12926,TRUE
+HTML,results/research_limitations.html,TRUE,15275,TRUE
+Research Report,reports/executive_research_summary.md,TRUE,5936,TRUE

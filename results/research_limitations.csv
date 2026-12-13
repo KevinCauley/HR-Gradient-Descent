@@ -1,0 +1,11 @@
+Limitation_ID,Limitation,Description,Research_Implication
+L1,Synthetic Data,The dataset represents synthetic employee observations rather than verified organizational compensation records.,External validity remains unestablished.
+L2,Sample Size,"The analysis was conducted using 1,000 observations, limiting conclusions regarding computational scalability.",Large-scale performance remains unknown.
+L3,Single Data Partition,Predictive evaluation utilized one 80/20 training/testing partition rather than repeated resampling.,Performance estimates may depend on partition composition.
+L4,Exploratory Feature Assessment,Exploratory feature assessment preceded partitioning and may have indirectly informed model specification.,Testing performance should not be described as entirely independent of exploratory model development.
+L5,Linear Model Specification,The regression model assumes an additive linear relationship between encoded predictors and compensation.,Nonlinear relationships and interactions may remain unrepresented.
+L6,OLS-Dependent Early Stopping,The early stopping threshold depends on the training OLS objective and is not a validation-based regularization procedure.,The method requires an independently established optimization benchmark.
+L7,Runtime Benchmarking Scope,Runtime measurements are environment-specific and exclude OLS benchmark calculation and theoretical learning rate derivation.,Observed speedups do not represent complete end-to-end computational savings.
+L8,Descriptive Hypothesis Evaluation,Research hypotheses were evaluated using descriptive numerical thresholds rather than formal statistical equivalence tests.,Threshold satisfaction does not establish statistical significance.
+L9,Compensation Fairness,Occupational residual analysis does not establish demographic fairness or compensation equity.,The model is unsuitable for automated individual compensation decisions without additional assessment.
+L10,Predictive Uncertainty,Point predictions were evaluated without constructing individual prediction intervals.,Uncertainty surrounding individual salary estimates remains unquantified.

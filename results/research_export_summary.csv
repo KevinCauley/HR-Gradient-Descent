@@ -1,0 +1,5 @@
+Output_Type,Expected,Successful,Failed,Success_Pct
+CSV,10,10,0,100
+Figure,4,4,0,100
+HTML,5,5,0,100
+Research Report,1,1,0,100

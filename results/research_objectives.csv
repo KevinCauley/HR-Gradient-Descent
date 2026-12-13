@@ -1,0 +1,7 @@
+Objective_ID,Research_Objective
+RO1,Assess the suitability of gradient descent for employee compensation prediction.
+RO2,Evaluate the influence of feature standardization on numerical stability.
+RO3,Examine the relationship between learning rate selection and convergence.
+RO4,Evaluate theoretical learning rate optimization and early stopping.
+RO5,Compare gradient descent predictive performance with ordinary least squares.
+RO6,Assess preliminary generalizability and practical HR implications.

@@ -1,0 +1,20 @@
+Research_Domain,Measure,Result
+Computational Efficiency,Original executed iterations,5 000
+Computational Efficiency,Optimized executed iterations,27
+Computational Efficiency,Executed iteration reduction,99.46%
+Computational Efficiency,Iterations-to-tolerance reduction,98.59%
+Computational Efficiency,Original median runtime,288.44 ms
+Computational Efficiency,Optimized median runtime,1.67 ms
+Computational Efficiency,Median runtime speedup,172.9x
+Predictive Performance,Optimized testing RMSE,"$14,670.09"
+Predictive Performance,OLS testing RMSE,"$14,642.01"
+Predictive Performance,Additional testing RMSE,$28.08
+Predictive Performance,Relative testing RMSE difference,0.1918%
+Predictive Performance,Optimized testing MAE,"$11,647.25"
+Predictive Performance,Optimized testing R-squared,0.8541
+Predictive Performance,Improvement over mean benchmark,61.81%
+Generalizability,Optimized training RMSE,"$14,181.62"
+Generalizability,Relative training/testing RMSE gap,3.44%
+Generalizability,Mean testing residual,"$1,261.17"
+Research Validation,Evaluation hypotheses supported,4 of 4
+Research Validation,Analytical validation checks passed,15 of 15

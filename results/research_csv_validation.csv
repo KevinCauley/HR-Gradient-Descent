@@ -1,0 +1,11 @@
+File,Expected_Rows,Observed_Rows,Expected_Columns,Observed_Columns,Column_Names_Match,Passed
+research_source_validation.csv,21,21,6,6,TRUE,TRUE
+research_objectives.csv,6,6,2,2,TRUE,TRUE
+research_scorecard.csv,19,19,3,3,TRUE,TRUE
+research_objective_results.csv,6,6,5,5,TRUE,TRUE
+research_hypothesis_synthesis.csv,4,4,8,8,TRUE,TRUE
+research_hr_implications.csv,6,6,3,3,TRUE,TRUE
+research_limitations.csv,10,10,4,4,TRUE,TRUE
+research_future_directions.csv,7,7,2,2,TRUE,TRUE
+research_efficiency_tradeoff.csv,5,5,5,5,TRUE,TRUE
+research_validation.csv,15,15,2,2,TRUE,TRUE

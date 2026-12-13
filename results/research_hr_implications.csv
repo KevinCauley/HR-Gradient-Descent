@@ -1,0 +1,7 @@
+Application,Potential_Value,Required_Safeguard
+Compensation Benchmarking,Estimate expected compensation conditional on modeled workforce characteristics.,Validate against representative compensation data and external labor market benchmarks.
+Workforce Planning,Explore potential compensation requirements associated with workforce composition.,"Account for organizational structure, labor demand, and changing workforce conditions."
+Compensation Budgeting,Support preliminary salary expenditure scenarios and budget planning.,"Incorporate uncertainty, benefits, inflation, and additional compensation components."
+Salary Anomaly Identification,Identify observations with substantial differences between actual and predicted salaries for further investigation.,Investigate contextual explanations before interpreting residuals as compensation anomalies.
+Computational Efficiency,Reduce unnecessary iterative computation in repeated gradient-based modeling workflows.,Include optimization setup costs and compare alternative solvers before deployment.
+Responsible HR Analytics,Provide a transparent methodological framework for evaluating predictive performance and model limitations.,"Conduct fairness, privacy, legal, and governance assessments before operational use."

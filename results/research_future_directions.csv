@@ -1,0 +1,8 @@
+Research_Area,Proposed_Investigation
+External Validation,Evaluate predictive performance using representative organizational compensation data.
+Repeated Resampling,Conduct repeated cross-validation with feature assessment and preprocessing contained within training folds.
+Alternative Optimization Algorithms,"Compare batch gradient descent with stochastic gradient descent, mini-batch gradient descent, momentum, and adaptive optimization methods."
+Scalability Assessment,"Investigate computational efficiency across increasing sample sizes and predictor dimensionality, including optimization setup costs."
+Alternative Model Specifications,"Evaluate interaction effects, nonlinear relationships, and regularized regression models."
+Predictive Uncertainty,Develop and assess prediction intervals and uncertainty quantification procedures.
+Responsible Compensation Analytics,"Investigate subgroup performance, compensation fairness, privacy, and governance requirements."
